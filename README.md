@@ -15,7 +15,7 @@ Works with Claude Code, Claude.ai, and Agent Skills-compatible coding agents.
 
 ## Why preX?
 
-AI coding agents drift when dropped straight into code without boundaries. **preX** interviews you in plain, jargon-free language and produces a lean, immutable **Project Constitution**, **EARS-formatted requirements**, and **atomic tasks** gated behind Plan Mode.
+AI coding agents drift when dropped straight into code without boundaries. **preX** interviews you in plain, jargon-free language and produces a lean, versioned **Project Constitution**, **EARS-formatted requirements**, and **atomic tasks** gated behind Plan Mode.
 
 ```mermaid
 flowchart TD
@@ -48,7 +48,7 @@ git clone https://github.com/shifulegend/prex.git ~/.claude/skills/prex
 | `specs/mission.md` | Product purpose, 3-5 personas, v1 scope, NFRs | Explicit in-scope / out-of-scope boundaries |
 | `specs/tech-stack.md` | Pinned versions, DB schema, API contracts, CI/CD | Build-time estimate & security baseline |
 | `specs/roadmap.md` | Chronological implementation phases | Keeps early code aligned with later phases |
-| `CLAUDE.md` | Commands, coverage target, directory map, boundaries | Strictly < 50 lines to prevent instruction dilution |
+| `CLAUDE.md` | Commands, coverage target, directory map, boundaries | Target < 50 lines to prevent instruction dilution |
 | `requirements.md` | Unambiguous functional behavior | Written in EARS syntax mapped to tests |
 | `design.md` | Data models, migrations, pagination, caching, JSDoc | Includes up/down SQL & rollback plan |
 | `tasks.md` | Atomic sequential steps with lint/test gates | Hands off to read-only Plan Mode (`/plan`) before execution |
