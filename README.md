@@ -2,7 +2,7 @@
 
 # preX (`/prex`)
 
-**Stop vibe-coding drift before it starts. Turn a plain-language interview into Spec-Driven Development contracts before writing a single line of code.**
+**Turn a plain-language interview into lean Spec-Driven Development contracts before writing a single line of code.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-059669.svg)](LICENSE) [![Claude Code Skill](https://img.shields.io/badge/Claude_Code-Skill-111827.svg)](SKILL.md) [![Agent Skills Standard](https://img.shields.io/badge/Agent-Skills-blue.svg)](SKILL.md) [![Requirements: EARS Syntax](https://img.shields.io/badge/Requirements-EARS_Syntax-7C3AED.svg)](references/ears-framework.md)
 
@@ -35,7 +35,11 @@ git clone https://github.com/shifulegend/prex.git ~/.claude/skills/prex
 ```
 
 > [!TIP]
-> To scope the skill to a single repository instead of installing globally, clone it into your project's `.claude/skills/prex/` directory.
+> To scope the skill to a single repository instead of installing globally (stripping `.git` so it doesn't create an embedded repository):
+>
+> ```bash
+> git clone --depth 1 https://github.com/shifulegend/prex.git .claude/skills/prex && rm -rf .claude/skills/prex/.git
+> ```
 
 ## What `/prex` Generates
 
@@ -47,7 +51,7 @@ git clone https://github.com/shifulegend/prex.git ~/.claude/skills/prex
 | `CLAUDE.md` | Commands, coverage target, directory map, boundaries | Strictly < 50 lines to prevent instruction dilution |
 | `requirements.md` | Unambiguous functional behavior | Written in EARS syntax mapped to tests |
 | `design.md` | Data models, migrations, pagination, caching, JSDoc | Includes up/down SQL & rollback plan |
-| `tasks.md` | Atomic sequential steps with lint/test gates | Locks Plan Mode (`/plan`) before execution |
+| `tasks.md` | Atomic sequential steps with lint/test gates | Hands off to read-only Plan Mode (`/plan`) before execution |
 
 <details>
 <summary><strong>Repository Structure &amp; Progressive Disclosure</strong></summary>
@@ -63,6 +67,26 @@ prex/
     ├── ears-framework.md
     ├── sdd-frameworks.md
     └── canonical-templates.md
+```
+
+</details>
+
+<details>
+<summary><strong>Example Output (EARS Requirement &amp; Lean CLAUDE.md)</strong></summary>
+
+```markdown
+<!-- specs/features/auth/requirements.md -->
+- WHEN a user submits invalid credentials 5 times within 15 minutes, THE auth service SHALL lock the account for 15 minutes and return HTTP 429.
+- IF a JWT expires during an active session, THEN THE API middleware SHALL reject the request with HTTP 401 and log the event without exposing token contents.
+
+<!-- CLAUDE.md (kept under 50 lines) -->
+## Commands
+- Test: `pnpm vitest run`
+- Typecheck: `pnpm tsc --noEmit`
+
+## Boundaries
+- Never read or commit `.env*` files.
+- Always run `/plan` before modifying `src/db/migrations/`.
 ```
 
 </details>

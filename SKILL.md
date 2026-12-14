@@ -1,6 +1,7 @@
 ---
 name: prex
-description: Runs a plain-language pre-execution interview and builds SDD specs (mission, stack, roadmap, lean CLAUDE.md, EARS requirements). Use when starting a project or invoking /prex.
+description: Runs a plain-language pre-execution interview and builds SDD specs (mission, stack, roadmap, lean CLAUDE.md, EARS requirements). Use when invoking /prex.
+disable-model-invocation: true
 ---
 
 # preX — Pre-Execution Project Setup & Spec-Driven Interview
@@ -13,12 +14,12 @@ Copy this checklist into your response and update it as you progress:
 
 ```markdown
 preX Progress:
-- [ ] Step 1: Conduct structured, plain-language interview (Phases 1–4 & 7)
+- [ ] Step 1: Conduct structured, plain-language interview
 - [ ] Step 2: Select SDD framework & confirm project topology
 - [ ] Step 3: Generate Project Constitution (`specs/mission.md`, `specs/tech-stack.md`, `specs/roadmap.md`)
 - [ ] Step 4: Generate lean Agent Rules (`CLAUDE.md` / `GEMINI.md` / `AGENTS.md`) & Security/CI baselines
 - [ ] Step 5: Generate Feature Spec Triad (`requirements.md` in EARS, `design.md`, `tasks.md`)
-- [ ] Step 6: Validate all artifacts & lock Plan-First Execution gate
+- [ ] Step 6: Validate all artifacts & hand off to Plan-First Execution (`/plan`)
 ```
 
 ## Step 1: Structured Pre-Execution Interview
@@ -30,7 +31,7 @@ Ask questions in focused batches (3–5 questions per turn). Do not dump all que
 - **Briefly explain each question**: Add one short sentence on *why* it matters or what it means when helpful.
 - **Provide example answers**: Include 1–2 short, concrete example answers under each question so the user can reply quickly or pick/adapt an example.
 
-### Batch A — Vision, Users & Performance (Phase 1)
+### Batch A — Vision, Users & Performance
 1. **Core Problem, Edge Cases & Scope**: What are you building, what tricky edge cases should it handle, and what should we leave *out* for version 1?
    - *Example*: "A simple habit tracker app for mobile. Edge case: timezone changes while traveling. Out of scope for v1: social sharing and AI coaching."
 2. **Target Users**: Who will use this (aim for 3–5 user types), and do they need multiple languages or accessibility support?
@@ -38,7 +39,7 @@ Ask questions in focused batches (3–5 questions per turn). Do not dump all que
 3. **Speed, Scale & Limits (NFRs)**: How fast should it feel, how many people will use it at once, and are there budget, hardware, or legal rules to follow?
    - *Example*: "Pages load in under 1 second, ~100 daily users at launch, hosted on a single $10/month server."
 
-### Batch B — Project Type, Tech & Security (Phases 2, 4, 7)
+### Batch B — Project Type, Tech & Security
 4. **Project Type**: Are we starting from scratch (greenfield) or adding to an existing codebase (brownfield)? Is this just for you, a growing team, or a strict enterprise project?
    - *Example*: "Starting from scratch, solo developer."
 5. **Tech Stack, Timeline & Alternatives**: Which languages, frameworks, database, or hosting tools do you prefer—or would you like me to recommend the simplest reliable options, estimate build time, and compare similar tools?
@@ -46,7 +47,7 @@ Ask questions in focused batches (3–5 questions per turn). Do not dump all que
 6. **Security & Login**: How should users log in, and what data needs extra protection (passwords, payments, personal info)?
    - *Example*: "Email/password or Google login; encrypt passwords and user notes, limit login attempts."
 
-### Batch C — First Feature & Guardrails (Phases 3, 6)
+### Batch C — First Feature & Guardrails
 7. **First Feature to Build**: Which single feature should we specify and build first?
    - *Example*: "User sign-up and creating/checking off a daily habit."
 8. **Off-Limits & Rules**: Which files/folders should AI never touch (e.g., `.env` secrets, payment keys), and what test, coverage, or Git naming rules do you want?
@@ -79,7 +80,7 @@ Read [references/canonical-templates.md](references/canonical-templates.md) for 
    - `design.md`: Technical blueprint, data models, API contracts, correctness properties, scalability/docs (pagination, caching, JSDoc/API docs), and concrete code-style snippets.
    - `tasks.md`: Atomic, sequential implementation steps with validation gates (linter, type-check, unit tests) after every step.
 
-## Step 6: Validate & Lock Plan-First Gate
+## Step 6: Validate & Hand Off to Plan-First Execution
 
 Before finishing `/prex`, audit every generated file against this checklist:
 - [ ] `CLAUDE.md` is under 50 lines (or well under 100) with zero stale/bloated prose and explicit off-limits zones.
