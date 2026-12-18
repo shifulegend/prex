@@ -4,7 +4,7 @@
 
 **Turn a plain-language interview into lean Spec-Driven Development contracts before writing a single line of code.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-059669.svg)](LICENSE) [![Claude Code Skill](https://img.shields.io/badge/Claude_Code-Skill-111827.svg)](SKILL.md) [![Agent Skills Standard](https://img.shields.io/badge/Agent-Skills-blue.svg)](SKILL.md) [![Requirements: EARS Syntax](https://img.shields.io/badge/Requirements-EARS_Syntax-7C3AED.svg)](references/ears-framework.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-059669.svg)](LICENSE) [![Claude Code Skill](https://img.shields.io/badge/Claude_Code-Skill-111827.svg)](SKILL.md) [![Agent Skills Standard](https://img.shields.io/badge/Agent-Skills-blue.svg)](SKILL.md) [![Requirements: EARS Syntax](https://img.shields.io/badge/Requirements-EARS_Syntax-7C3AED.svg)](references/ears-framework.md) [![Sponsor](https://img.shields.io/github/sponsors/shifulegend?label=Sponsor&logo=github&color=ea4aaa)](https://github.com/sponsors/shifulegend)
 
 
 Works with Claude Code, Claude.ai, and Agent Skills-compatible coding agents.
@@ -93,6 +93,13 @@ prex/
 
 > [!NOTE]
 > `preX` never generates application code during `/prex` and hands off to read-only Plan Mode (`/plan`) before any implementation begins.
+
+## Support preX
+
+preX is free and MIT-licensed. Sponsorships fund the time to improve the `/prex` interview and its EARS spec templates, and to test it with Claude Code, Claude.ai and other Agent Skills-compatible coding agents.
+
+- **Individuals:** [Sponsor on GitHub](https://github.com/sponsors/shifulegend) (monthly or one-time)
+- **Teams & Companies:** Logo placement and maintenance sponsorship tiers are available on [GitHub Sponsors](https://github.com/sponsors/shifulegend).
 
 ## License
 
