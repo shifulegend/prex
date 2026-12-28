@@ -26,6 +26,8 @@ flowchart TD
     E --> F["Plan-First Gate<br/>(/plan before coding)"]
 ```
 
+![A /prex interview for a habit tracker: plain-language questions, then generated mission, tech-stack, roadmap, CLAUDE.md, and EARS requirements, ending at the Plan Mode gate](assets/demo.gif)
+
 ## Quickstart
 
 Clone into your personal Claude Code skills directory and invoke `/prex`:
@@ -61,8 +63,13 @@ prex/
 ├── SKILL.md
 ├── LICENSE
 ├── README.md
+├── assets/
+│   ├── demo.cast
+│   └── demo.gif
 ├── evals/
 │   └── evals.json
+├── scripts/
+│   └── run_evals.py
 └── references/
     ├── ears-framework.md
     ├── sdd-frameworks.md
@@ -104,3 +111,7 @@ preX is free and MIT-licensed. Sponsorships fund the time to improve the `/prex`
 ## License
 
 Distributed under the [MIT License](LICENSE).
+
+## Related
+
+`/prex` plans a new project: spec-driven development specs before code exists. For an existing repo, [claude-ready](https://github.com/shifulegend/claude-ready) audits it and sets up lean `CLAUDE.md`, scoped rules, permissions, and hooks. Plan with `/prex`, configure the agent with `/claude-ready`.
