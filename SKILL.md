@@ -30,14 +30,15 @@ Ask questions in focused batches (3–5 questions per turn). Do not dump all que
 - **Use simple, everyday language**: Avoid unexplained technical jargon or acronyms (e.g., explain "NFRs" as speed/reliability limits, and "brownfield" as an existing codebase).
 - **Briefly explain each question**: Add one short sentence on *why* it matters or what it means when helpful.
 - **Provide example answers**: Include 1–2 short, concrete example answers under each question so the user can reply quickly or pick/adapt an example.
+- **Start with the idea, not the failure modes**: Open with what they are building, who it is for, and what version 1 must do. Never ask about edge cases in the first batch; ask about tricky situations only in Batch C, after the first feature is clear, and in plain words ("what could go wrong?"), not jargon.
 
-### Batch A — Vision, Users & Performance
-1. **Core Problem, Edge Cases & Scope**: What are you building, what tricky edge cases should it handle, and what should we leave *out* for version 1?
-   - *Example*: "A simple habit tracker app for mobile. Edge case: timezone changes while traveling. Out of scope for v1: social sharing and AI coaching."
-2. **Target Users**: Who will use this (aim for 3–5 user types), and do they need multiple languages or accessibility support?
-   - *Example*: "Busy students, remote workers, and fitness beginners. English only for v1, with high-contrast text."
-3. **Speed, Scale & Limits (NFRs)**: How fast should it feel, how many people will use it at once, and are there budget, hardware, or legal rules to follow?
-   - *Example*: "Pages load in under 1 second, ~100 daily users at launch, hosted on a single $10/month server."
+### Batch A — The Idea, The People, Version 1
+1. **What Are You Building?**: In plain words, what is it, and what should it do for people when it works well?
+   - *Example*: "A simple habit tracker. You add a habit, tap it each day you do it, and see your streak grow."
+2. **Who Is It For?**: Who will use this (aim for 3–5 user types), how will they use it day to day, and do they need multiple languages or accessibility support?
+   - *Example*: "Busy professionals on phone and laptop. English only for v1, with readable text and buttons that are easy to tap."
+3. **Version 1 Scope & Limits**: What must version 1 include, what can wait, how fast should it feel, how many people at once, and are there budget or legal rules?
+   - *Example*: "V1: create habits and check them off. Later: social sharing and AI coaching. Check-off under 1 second, ~100 daily users, hosted on a single $10/month server."
 
 ### Batch B — Project Type, Tech & Security
 4. **Project Type**: Are we starting from scratch (greenfield) or adding to an existing codebase (brownfield)? Is this just for you, a growing team, or a strict enterprise project?
@@ -47,10 +48,12 @@ Ask questions in focused batches (3–5 questions per turn). Do not dump all que
 6. **Security & Login**: How should users log in, and what data needs extra protection (passwords, payments, personal info)?
    - *Example*: "Email/password or Google login; encrypt passwords and user notes, limit login attempts."
 
-### Batch C — First Feature & Guardrails
+### Batch C — First Feature, Tricky Situations & Guardrails
 7. **First Feature to Build**: Which single feature should we specify and build first?
    - *Example*: "User sign-up and creating/checking off a daily habit."
-8. **Off-Limits & Rules**: Which files/folders should AI never touch (e.g., `.env` secrets, payment keys), and what test, coverage, or Git naming rules do you want?
+8. **Tricky Situations**: For that first feature, what could go wrong or get confusing in real use? (This is where edge cases belong: after the feature is clear, never in the opening questions.)
+   - *Example*: "Traveling across timezones should not break a streak, and checking in late at night should count for the right day."
+9. **Off-Limits & Rules**: Which files/folders should AI never touch (e.g., `.env` secrets, payment keys), and what test, coverage, or Git naming rules do you want?
    - *Example*: "Never touch `.env` or `secrets/`; run `npm test` (>= 80% coverage) before every commit."
 
 ## Step 2: Select SDD Framework

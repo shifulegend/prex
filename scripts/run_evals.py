@@ -67,6 +67,13 @@ def main():
     check(re.search(r"^name:\s*prex\s*$", skill, re.M) is not None,
           "frontmatter name is prex")
     check("/prex" in skill, "invocation command documented")
+    batch_a = skill.split("### Batch A", 1)[-1].split("### Batch B", 1)[0].lower()
+    check("edge case" not in batch_a and "what are you building" in batch_a,
+          "interview opens with the idea, not edge cases")
+    batch_c = skill.split("### Batch C", 1)[-1].lower()
+    check(batch_c.index("7. **first feature to build")
+          < batch_c.index("8. **tricky situations"),
+          "tricky situations asked only after the first feature")
     for rel in ("references/sdd-frameworks.md", "references/ears-framework.md",
                 "references/canonical-templates.md"):
         check(rel in skill and (ROOT / rel).is_file(), f"linked reference exists: {rel}")
